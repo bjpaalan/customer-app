@@ -78,55 +78,60 @@ export default function Home() {
 
           <tbody>
             {loading && (
-              <p className="text-center text-gray-500 mt-4">
-                Loading data...
-              </p>
-            )}
-            {customers.length === 0 && (
-              <p className="text-center text-gray-500 mt-4">
-                No customers found
-              </p>
-            )}
-            {customers.map((c) => (
-              <tr key={c.id} className="border-t hover:bg-gray-50">
-                <td className="p-3 text-sm truncate max-w-[150px]">
-                  {c.first_name} {c.last_name}
-                </td>
-
-                <td className="p-3 text-sm">
-                  {c.email}
-                </td>
-
-                <td className="p-3 text-sm truncate max-w-[150px]">
-                  {c.gender}
-                </td>
-
-                <td className="p-3 text-sm truncate max-w-[150px]">
-                  {c.city}
-                </td>
-
-                <td className="p-3 text-sm truncate max-w-[150px]">
-                  {c.company}
-                </td>
-
-                <td className="p-3 text-sm truncate max-w-[200px]">
-                  {c.title}
-                </td>
-
-                <td className="p-3 text-sm truncate max-w-[200px]">
-                  {c.website && (
-                    <a
-                      href={formatUrl(c.website)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 underline"
-                    >
-                      Visit Website
-                    </a>
-                  )}
+              <tr>
+                <td colSpan={3} className="text-center p-4 text-gray-500">
+                  Loading data...
                 </td>
               </tr>
-            ))}
+            )}
+            {customers.length === 0 && !loading ? (
+              <tr>
+                <td colSpan={3} className="text-center p-4 text-gray-500">
+                  No customer found
+                </td>
+              </tr>
+            ) : (
+              customers.map((c) => (
+                <tr key={c.id} className="border-t hover:bg-gray-50">
+                  <td className="p-3 text-sm truncate max-w-[150px]">
+                    {c.first_name} {c.last_name}
+                  </td>
+
+                  <td className="p-3 text-sm">
+                    {c.email}
+                  </td>
+
+                  <td className="p-3 text-sm truncate max-w-[150px]">
+                    {c.gender}
+                  </td>
+
+                  <td className="p-3 text-sm truncate max-w-[150px]">
+                    {c.city}
+                  </td>
+
+                  <td className="p-3 text-sm truncate max-w-[150px]">
+                    {c.company}
+                  </td>
+
+                  <td className="p-3 text-sm truncate max-w-[200px]">
+                    {c.title}
+                  </td>
+
+                  <td className="p-3 text-sm truncate max-w-[200px]">
+                    {c.website && (
+                      <a
+                        href={formatUrl(c.website)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 underline"
+                      >
+                        Visit Website
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
